@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Math Master - Challenge your arithmetic skills with this fun math game">
+  <meta name="theme-color" content="#00aaff">
+  <title>Math Master - The Ultimate Challenge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #00aaff;
+      --primary-dark: #0088cc;
+      --background-glow-1: #3a0ca3;
+      --background-glow-2: #f72585;
+      --background-glow-3: #4cc9f0;
+      --text-color: #f0f0f0;
+      --text-secondary: rgba(240, 240, 240, 0.8);
+      --danger-color: #ff3b30;
+      --success-color: #34c759;
+      --card-bg: rgba(20, 20, 30, 0.6);
+      --input-bg: rgba(0, 0, 0, 0.2);
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      background: linear-gradient(45deg, var(--background-glow-1), var(--background-glow-2), #7209b7, var(--background-glow-3));
+      background-size: 400% 400%;
+      animation: moveGradient 15s ease infinite;
+      line-height: 1.6;
+    }
+    
+    @keyframes moveGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .game-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(25px) saturate(180%);
+      -webkit-backdrop-filter: blur(25px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.125);
+      border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+      padding: 2rem;
+      text-align: center;
+      width: 100%;
+      max-width: 420px;
+      transition: var(--transition);
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .game-card header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin: 0 0 1.5rem 0;
+      color: var(--primary-color);
+      text-shadow: 0 0 10px var(--primary-color), 0 0 20px rgba(0, 170, 255, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .settings {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .difficulty-selector {
+      display: flex;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 50px;
+      padding: 6px;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .difficulty-btn {
+      flex: 1;
+      padding: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      background: transparent;
+      color: var(--text-color);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .difficulty-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .difficulty-btn.active {
+      background-color: var(--primary-color);
+      color: #111;
+      box-shadow: 0 0 15px rgba(0, 170, 255, 0.6);
+    }
+    
+    .select-wrapper {
+      position: relative;
+    }
+    
+    .select-wrapper::after {
+      content: "▼";
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    
+    #operation {
+      padding: 12px 16px;
+      font-size: 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background-color: var(--input-bg);
+      color: var(--text-color);
+      width: 100%;
+      font-family: 'Poppins', sans-serif;
+      transition: var(--transition);
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    
+    #operation:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 10px rgba(0, 170, 255, 0.5);
+    }
+
+    #problem {
+      font-size: 3.8rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: #fff;
+      min-height: 5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .input-wrapper {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+    
+    #answer {
+      width: 100%;
+      padding: 15px;
+      font-size: 1.5rem;
+      text-align: center;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background-color: var(--input-bg);
+      color: var(--text-color);
+      transition: var(--transition);
+    }
+    
+    #answer:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 15px rgba(0, 170, 255, 0.6);
+    }
+    
+    #answer.correct {
+      border-color: var(--success-color);
+      animation: flash-success 0.5s ease;
+    }
+    
+    #answer.wrong {
+      border-color: var(--danger-color);
+      animation: shake 0.5s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); box-shadow: 0 0 15px rgba(255, 59, 48, 0.6); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+    
+    @keyframes flash-success {
+      50% { box-shadow: 0 0 15px var(--success-color); }
+    }
+    
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .stat-value {
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: var(--text-color);
+    }
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(45deg, var(--primary-color), var(--primary-dark));
+      color: #000;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      box-shadow: 0 4px 20px rgba(0, 170, 255, 0.4);
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+    
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 25px rgba(0, 170, 255, 0.6);
+    }
+    
+    .btn:active {
+      transform: translateY(0);
+    }
+    
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-color);
+      box-shadow: none;
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    
+    .footer-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    
+    .hidden {
+      display: none !important;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 480px) {
+      .game-card {
+        padding: 1.5rem;
+      }
+      
+      #problem {
+        font-size: 3rem;
+      }
+      
+      .footer-actions {
+        flex-direction: column;
+      }
+      
+      .btn {
+        width: 100%;
+      }
+    }
+    
+    /* Accessibility focus styles */
+    button:focus, input:focus, select:focus {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-card">
+    <header>
+      <h1><i class="fas fa-brain"></i> Math Master</h1>
+    </header>
+    
+    <main>
+      <div class="settings">
+        <div class="difficulty-selector">
+          <button id="easyBtn" class="difficulty-btn active">
+            <i class="fas fa-smile"></i> Easy
+          </button>
+          <button id="hardBtn" class="difficulty-btn">
+            <i class="fas fa-fire"></i> Hard
+          </button>
+        </div>
+        
+        <div class="select-wrapper">
+          <select id="operation">
+            <option value="add"><i class="fas fa-plus"></i> Addition</option>
+            <option value="sub"><i class="fas fa-minus"></i> Subtraction</option>
+            <option value="mul"><i class="fas fa-times"></i> Multiplication</option>
+            <option value="div"><i class="fas fa-divide"></i> Division</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="stats">
+        <div class="stat-item">
+          <span>Score</span>
+          <span class="stat-value" id="score">0</span>
+        </div>
+        <div class="stat-item">
+          <span>Streak</span>
+          <span class="stat-value" id="streak">0</span>
+        </div>
+        <div class="stat-item">
+          <span>Best</span>
+          <span class="stat-value" id="best">0</span>
+        </div>
+      </div>
+
+      <div id="problem"></div>
+      
+      <div class="input-wrapper">
+        <input type="number" id="answer" placeholder="Your Answer..." autofocus />
+      </div>
+      
+      <div class="hidden" id="feedback">
+        <p id="feedbackText"></p>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-actions">
+        <button class="btn" onclick="mathGame.share()">
+          <i class="fas fa-share-alt"></i> Share
+        </button>
+        <button class="btn btn-secondary" onclick="mathGame.showInstructions()">
+          <i class="fas fa-info-circle"></i> How to Play
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Audio elements -->
+  <audio id="correctSound" src="https://www.soundjay.com/buttons/sounds/button-3.mp3" preload="auto"></audio>
+  <audio id="wrongSound" src="https://www.soundjay.com/buttons/sounds/beep-10.mp3" preload="auto"></audio>
+  
+  <!-- Instructions Modal -->
+  <div class="modal hidden" id="instructionsModal">
+    <div class="modal-content">
+      <h2>How to Play</h2>
+      <p>Test your math skills by solving problems as quickly as possible!</p>
+      <ul>
+        <li>Choose your difficulty level (Easy or Hard)</li>
+        <li>Select the operation type (Addition, Subtraction, Multiplication, or Division)</li>
+        <li>Type your answer in the input field and press Enter</li>
+        <li>Earn points for correct answers</li>
+        <li>Build streaks for consecutive correct answers</li>
+      </ul>
+      <button class="btn" onclick="mathGame.hideInstructions()">Got it!</button>
+    </div>
+  </div>
+
+  <script>
+    const mathGame = {
+      config: {
+        difficultyRanges: {
+          easy: { range: 20, mulRange: 10, divRange: 10, divMultiplier: 10 },
+          hard: { range: 100, mulRange: 20, divRange: 20, divMultiplier: 12 }
+        },
+        points: {
+          easy: 1,
+          hard: 2,
+          streakMultiplier: 0.1
+        }
+      },
+      state: {
+        num1: 0,
+        num2: 0,
+        operation: 'add',
+        difficulty: 'easy',
+        correctAnswer: 0,
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        startTime: null,
+        timer: null
+      },
+      elements: {
+        problem: document.getElementById("problem"),
+        answer: document.getElementById("answer"),
+        operation: document.getElementById("operation"),
+        easyBtn: document.getElementById("easyBtn"),
+        hardBtn: document.getElementById("hardBtn"),
+        correctSound: document.getElementById("correctSound"),
+        wrongSound: document.getElementById("wrongSound"),
+        scoreEl: document.getElementById("score"),
+        streakEl: document.getElementById("streak"),
+        bestEl: document.getElementById("best"),
+        feedback: document.getElementById("feedback"),
+        feedbackText: document.getElementById("feedbackText"),
+        instructionsModal: document.getElementById("instructionsModal")
+      },
+      init() {
+        this.initEventListeners();
+        this.loadStats();
+        this.generateProblem();
+      },
+      initEventListeners() {
+        this.elements.operation.addEventListener("change", () => {
+          this.state.operation = this.elements.operation.value;
+          this.generateProblem();
+        });
+        
+        this.elements.easyBtn.addEventListener('click', () => this.setDifficulty('easy'));
+        this.elements.hardBtn.addEventListener('click', () => this.setDifficulty('hard'));
+        
+        this.elements.answer.addEventListener("keyup", (e) => {
+          if (e.key === "Enter") this.handleAnswer();
+        });
+        
+        // Focus answer field when clicking anywhere on the card
+        document.querySelector('.game-card').addEventListener('click', () => {
+          this.elements.answer.focus();
+        });
+      },
+      generateProblem() {
+        const ranges = this.config.difficultyRanges[this.state.difficulty];
+        let symbol = "+";
+        
+        this.state.num1 = Math.floor(Math.random() * ranges.range) + 1;
+        this.state.num2 = Math.floor(Math.random() * ranges.range) + 1;
+        
+        switch (this.state.operation) {
+          case "add":
+            symbol = "+";
+            this.state.correctAnswer = this.state.num1 + this.state.num2;
+            break;
+          case "sub":
+            symbol = "−";
+            if (this.state.num2 > this.state.num1) {
+              [this.state.num1, this.state.num2] = [this.state.num2, this.state.num1];
+            }
+            this.state.correctAnswer = this.state.num1 - this.state.num2;
+            break;
+          case "mul":
+            symbol = "×";
+            this.state.num1 = Math.floor(Math.random() * ranges.mulRange) + 1;
+            this.state.num2 = Math.floor(Math.random() * ranges.mulRange) + 1;
+            this.state.correctAnswer = this.state.num1 * this.state.num2;
+            break;
+          case "div":
+            symbol = "÷";
+            this.state.num2 = Math.floor(Math.random() * ranges.divRange) + 2;
+            this.state.num1 = this.state.num2 * (Math.floor(Math.random() * ranges.divMultiplier) + 1);
+            this.state.correctAnswer = this.state.num1 / this.state.num2;
+            break;
+        }
+        
+        this.elements.problem.innerHTML = `
+          <span>${this.state.num1}</span>
+          <span>${symbol}</span>
+          <span>${this.state.num2}</span>
+        `;
+        
+        this.elements.answer.value = "";
+        this.elements.answer.focus();
+      },
+      handleAnswer() {
+        if (this.elements.answer.value === "") return;
+        
+        const userAnswer = parseFloat(this.elements.answer.value);
+        const isCorrect = Math.abs(userAnswer - this.state.correctAnswer) < 0.0001;
+        
+        if (isCorrect) {
+          this.handleCorrectAnswer();
+        } else {
+          this.handleWrongAnswer();
+        }
+      },
+      handleCorrectAnswer() {
+        this.elements.correctSound.play();
+        this.showFeedback(true);
+        
+        // Calculate points
+        const basePoints = this.config.points[this.state.difficulty];
+        const streakBonus = Math.floor(this.state.streak * this.config.points.streakMultiplier * basePoints);
+        const pointsEarned = basePoints + streakBonus;
+        
+        // Update state
+        this.state.score += pointsEarned;
+        this.state.streak++;
+        
+        if (this.state.streak > this.state.bestStreak) {
+          this.state.bestStreak = this.state.streak;
+        }
+        
+        // Update UI
+        this.updateStats();
+        this.showFeedbackMessage(`Correct! +${pointsEarned} points`);
+        
+        // Generate new problem
+        setTimeout(() => {
+          this.generateProblem();
+        }, 800);
+      },
+      handleWrongAnswer() {
+        this.elements.wrongSound.play();
+        this.showFeedback(false);
+        
+        // Reset streak
+        this.state.streak = 0;
+        this.updateStats();
+        
+        this.showFeedbackMessage(`Incorrect! The answer was ${this.state.correctAnswer}`);
+        
+        // Generate new problem after delay
+        setTimeout(() => {
+          this.generateProblem();
+        }, 1500);
+      },
+      showFeedback(isCorrect) {
+        const feedbackClass = isCorrect ? 'correct' : 'wrong';
+        this.elements.answer.classList.add(feedbackClass);
+        setTimeout(() => {
+          this.elements.answer.classList.remove(feedbackClass);
+        }, 500);
+      },
+      showFeedbackMessage(message) {
+        this.elements.feedbackText.textContent = message;
+        this.elements.feedback.classList.remove('hidden');
+        
+        setTimeout(() => {
+          this.elements.feedback.classList.add('hidden');
+        }, 2000);
+      },
+      setDifficulty(difficulty) {
+        this.state.difficulty = difficulty;
+        this.elements.easyBtn.classList.toggle('active', difficulty === 'easy');
+        this.elements.hardBtn.classList.toggle('active', difficulty === 'hard');
+        this.generateProblem();
+      },
+      updateStats() {
+        this.elements.scoreEl.textContent = this.state.score;
+        this.elements.streakEl.textContent = this.state.streak;
+        this.elements.bestEl.textContent = this.state.bestStreak;
+        this.saveStats();
+      },
+      saveStats() {
+        localStorage.setItem('mathMasterStats', JSON.stringify({
+          score: this.state.score,
+          bestStreak: this.state.bestStreak
+        }));
+      },
+      loadStats() {
+        const savedStats = localStorage.getItem('mathMasterStats');
+        if (savedStats) {
+          const stats = JSON.parse(savedStats);
+          this.state.score = stats.score || 0;
+          this.state.bestStreak = stats.bestStreak || 0;
+          this.updateStats();
+        }
+      },
+      share() {
+        if (navigator.share) {
+          navigator.share({
+            title: 'Math Master',
+            text: `I scored ${this.state.score} points on Math Master! Can you beat me?`,
+            url: window.location.href
+          }).catch(console.error);
+        } else {
+          // Fallback for browsers that don't support Web Share API
+          const shareUrl = `${window.location.href}?utm_source=share&utm_medium=game`;
+          const shareText = `I scored ${this.state.score} points on Math Master! Can you beat me? ${shareUrl}`;
+          
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(shareText).then(() => {
+              this.showFeedbackMessage("Copied to clipboard!");
+            }).catch(() => {
+              prompt("Copy this link to share:", shareUrl);
+            });
+          } else {
+            prompt("Copy this link to share:", shareUrl);
+          }
+        }
+      },
+      showInstructions() {
+        this.elements.instructionsModal.classList.remove('hidden');
+      },
+      hideInstructions() {
+        this.elements.instructionsModal.classList.add('hidden');
+        this.elements.answer.focus();
+      }
+    };
+    
+    // Initialize the game when DOM is loaded
+    document.addEventListener('DOMContentLoaded', () => {
+      mathGame.init();
+    });
+    
+    // Add modal styling
+    const style = document.createElement('style');
+    style.textContent = `
+      .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        backdrop-filter: blur(5px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+      }
+      
+      .modal.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+      
+      .modal:not(.hidden) {
+        opacity: 1;
+        visibility: visible;
+      }
+      
+      .modal-content {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 2rem;
+        max-width: 90%;
+        width: 400px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        transform: translateY(20px);
+        transition: all 0.3s ease;
+      }
+      
+      .modal:not(.hidden) .modal-content {
+        transform: translateY(0);
+      }
+      
+      .modal h2 {
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+      
+      .modal p {
+        margin-bottom: 1.5rem;
+        color: var(--text-secondary);
+      }
+      
+      .modal ul {
+        text-align: left;
+        margin-bottom: 2rem;
+        padding-left: 1.5rem;
+      }
+      
+      .modal li {
+        margin-bottom: 0.5rem;
+        color: var(--text-secondary);
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '5f2e8f47d80b26e3a82bfc3a712da87b',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/5f2e8f47d80b26e3a82bfc3a712da87b/invoke.js"></script>
